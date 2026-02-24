@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <label for="radio">Radio:</label>
+    <input type="text" id="radio">
+    <button onclick="calcularVolumen()">Calcular Volumen</button>
+
+    <div id="resultado" class="hidden"></div>
+
+    <script>
+        function calcularVolumen(){
+            const radio = document.getElementById("radio").value;
+            const volumen = (4/3) * Math.PI * Math.pow(radio,3);
+            document.getElementById("resultado").innerHTML = `El volumen de la esfera es: ${volumen.toFixed(2)} `;
+        }
+    </script>
+
+</body>
+</html>

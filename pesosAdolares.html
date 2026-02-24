@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <label for="pesos">Pesos</label>
+    <input type="number" id="pesos">
+
+    <label for="tipodecambio">Tipo de cambio para el dolar en este momento</label>
+    <input type="number" id="tipodecambio">
+
+    <button onclick="conervertirADolares()">Convertir</button>
+
+    <div id="resultado"></div>
+
+    <script>
+        function conervertirADolares(){
+            const pesos = Number(document.getElementById("pesos").value);
+            const tipodecambio = Number(document.getElementById("tipodecambio").value);
+
+            if (!isNaN(pesos) && !isNaN(tipodecambio)){
+                const dolares = pesos / tipodecambio;
+                document.getElementById("resultado").innerHTML =
+                `Equivale a ${dolares.toFixed(2)} dólares`;
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora Web Inteligente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Calculadora Web Inteligente</h2>
+
+    <!-- MENU SELECTOR -->
+    <label>Seleccione el tipo de cálculo:</label>
+    <select id="tipoCalculo" onchange="mostrarCampos()">
+        <option value="">Seleccione una opción</option>
+        <option value="triangulo">Área del Triángulo</option>
+        <option value="esfera">Volumen de la Esfera</option>
+        <option value="divisa">Conversión de Pesos a Dólares</option>
+    </select>
+
+    <!-- CAMPOS TRIANGULO -->
+    <div id="camposTriangulo" class="hidden">
+        <input type="number" id="base" placeholder="Ingrese la base">
+        <input type="number" id="altura" placeholder="Ingrese la altura">
+    </div>
+
+    <!-- CAMPOS ESFERA -->
+    <div id="camposEsfera" class="hidden">
+        <input type="number" id="radio" placeholder="Ingrese el radio">
+    </div>
+
+    <!-- CAMPOS DIVISA -->
+    <div id="camposDivisa" class="hidden">
+        <input type="number" id="pesos" placeholder="Ingrese pesos">
+        <input type="number" id="tipoCambio" placeholder="Ingrese tipo de cambio">
+    </div>
+
+    <!-- BOTONES -->
+    <button onclick="calcular()">Calcular</button>
+    <button onclick="limpiar()">Limpiar</button>
+
+    <!-- MENSAJES -->
+    <div id="resultado"></div>
+    <div id="error"></div>
+
+</div>
+
+<script>
+
+    // FUNCION PARA MOSTRAR CAMPOS SEGUN OPCION
+    function mostrarCampos(){
+
+        // Ocultar todos
+        document.getElementById("camposTriangulo").classList.add("hidden");
+        document.getElementById("camposEsfera").classList.add("hidden");
+        document.getElementById("camposDivisa").classList.add("hidden");
+
+        const tipo = document.getElementById("tipoCalculo").value;
+
+        if(tipo === "triangulo"){
+            document.getElementById("camposTriangulo").classList.remove("hidden");
+        }
+
+        if(tipo === "esfera"){
+            document.getElementById("camposEsfera").classList.remove("hidden");
+        }
+
+        if(tipo === "divisa"){
+            document.getElementById("camposDivisa").classList.remove("hidden");
+        }
+
+        limpiarMensajes();
+    }
+
+
+    // FUNCION PRINCIPAL CALCULAR
+    function calcular(){
+
+        limpiarMensajes();
+
+        const tipo = document.getElementById("tipoCalculo").value;
+
+        if(tipo === ""){
+            mostrarError("Seleccione un tipo de cálculo");
+            return;
+        }
+
+        if(tipo === "triangulo"){
+            calcularTriangulo();
+        }
+
+        if(tipo === "esfera"){
+            calcularEsfera();
+        }
+
+        if(tipo === "divisa"){
+            calcularDivisa();
+        }
+
+    }
+
+
+    // AREA TRIANGULO
+    function calcularTriangulo(){
+
+        const base = Number(document.getElementById("base").value);
+        const altura = Number(document.getElementById("altura").value);
+
+        if(!validarNumero(base) || !validarNumero(altura)){
+            mostrarError("Ingrese valores positivos válidos");
+            return;
+        }
+
+        const area = (base * altura) / 2;
+
+        mostrarResultado("Área del triángulo: " + area.toFixed(2));
+
+    }
+
+
+    // VOLUMEN ESFERA
+    function calcularEsfera(){
+
+        const radio = Number(document.getElementById("radio").value);
+
+        if(!validarNumero(radio)){
+            mostrarError("Ingrese un radio válido");
+            return;
+        }
+
+        const volumen = (4/3) * Math.PI * Math.pow(radio,3);
+
+        mostrarResultado("Volumen de la esfera: " + volumen.toFixed(2));
+
+    }
+
+
+    // CONVERSION DIVISA
+    function calcularDivisa(){
+
+        const pesos = Number(document.getElementById("pesos").value);
+        const tipoCambio = Number(document.getElementById("tipoCambio").value);
+
+        if(!validarNumero(pesos) || !validarNumero(tipoCambio)){
+            mostrarError("Ingrese valores válidos");
+            return;
+        }
+
+        const dolares = pesos / tipoCambio;
+
+        mostrarResultado("Equivale a: $" + dolares.toFixed(2) + " dólares");
+
+    }
+
+
+    // VALIDAR NUMERO POSITIVO
+    function validarNumero(valor){
+        return !isNaN(valor) && valor > 0;
+    }
+
+
+    // MOSTRAR RESULTADO
+    function mostrarResultado(mensaje){
+        document.getElementById("resultado").innerHTML = mensaje;
+    }
+
+
+    // MOSTRAR ERROR
+    function mostrarError(mensaje){
+        document.getElementById("error").innerHTML = mensaje;
+    }
+
+
+    // LIMPIAR CAMPOS
+    function limpiar(){
+
+        document.getElementById("base").value = "";
+        document.getElementById("altura").value = "";
+        document.getElementById("radio").value = "";
+        document.getElementById("pesos").value = "";
+        document.getElementById("tipoCambio").value = "";
+
+        limpiarMensajes();
+    }
+
+
+    // LIMPIAR MENSAJES
+    function limpiarMensajes(){
+        document.getElementById("resultado").innerHTML = "";
+        document.getElementById("error").innerHTML = "";
+    }
+
+</script>
+
+</body>
+</html>
